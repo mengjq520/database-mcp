@@ -1,0 +1,38 @@
+database-mcp:
+  server:
+    name: database-mcp
+    version: 0.1.0
+    transport: stdio
+
+  # Only configured and enabled sources are eligible for selection.
+  # Never commit real JDBC URLs, usernames, passwords, or tokens.
+  datasources:
+    - id: oracle-dev
+      type: oracle
+      enabled: false
+      jdbc-url: ${ORACLE_JDBC_URL:}
+      username: ${ORACLE_USERNAME:}
+      password: ${ORACLE_PASSWORD:}
+      schema: ${ORACLE_SCHEMA:}
+      read-only: true
+      pool:
+        maximum-size: 3
+        connection-timeout-ms: 5000
+
+    - id: postgres-dev
+      type: postgresql
+      enabled: false
+      jdbc-url: ${POSTGRES_JDBC_URL:}
+      username: ${POSTGRES_USERNAME:}
+      password: ${POSTGRES_PASSWORD:}
+      schema: ${POSTGRES_SCHEMA:}
+      read-only: true
+      pool:
+        maximum-size: 3
+        connection-timeout-ms: 5000
+
+  security:
+    allow-arbitrary-sql: false
+    allow-row-data: false
+    max-result-items: 500
+    query-timeout-seconds: 10
